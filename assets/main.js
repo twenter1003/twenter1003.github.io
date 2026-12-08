@@ -1,21 +1,30 @@
-/* 김태우 포트폴리오: 실제 앱을 여는 창, 지금 보는 구역 표시 */
+/* 김태우 포트폴리오: 점검 칸, 실제 앱을 여는 창, 줄 떠오르기, 현재 섹션 표시. */
 (() => {
   "use strict";
 
   const root = document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* 창: 누르면 그 자리에서 화면 가득 커지고, 안의 실제 앱을 바로 쓸 수 있다 */
+  /* 88칸, 57칸 같은 점검 칸을 그린다. 고친 칸은 채우고, 남은 칸은 비워 둔다. */
+  function initCells() {
+    document.querySelectorAll("[data-cells]").forEach((grid) => {
+      const total = Number(grid.dataset.cells) || 0;
+      const done = Math.min(total, Number(grid.dataset.done) || 0);
+      const frag = document.createDocumentFragment();
+      for (let k = 0; k < total; k += 1) {
+        const cell = document.createElement("i");
+        cell.style.setProperty("--i", String(k));
+        if (k >= done) cell.className = "is-open";
+        frag.appendChild(cell);
+      }
+      grid.replaceChildren(frag);
+    });
+  }
+
+  /* 창: 누르면 화면 가득 커지고, 그때 처음 실제 앱을 불러온다. */
   function initWindows() {
-    const NAV_DELAY_MS = 120;
     let current = null;
     let returnFocus = null;
-
-    const freshUrl = (href) => {
-      const url = new URL(href);
-      url.searchParams.set("open", String(Date.now()));
-      return url.toString();
-    };
 
     const partsOf = (win) => ({
       frame: win.querySelector("iframe"),
@@ -24,26 +33,11 @@
       traps: win.querySelectorAll(".trap"),
     });
 
-    const flipFrom = (win, from) => {
-      if (reduceMotion.matches) return;
-      const to = win.getBoundingClientRect();
-      if (!to.width || !to.height) return;
-      const dx = from.left - to.left;
-      const dy = from.top - to.top;
-      const sx = from.width / to.width;
-      const sy = from.height / to.height;
-      win.style.setProperty("--fx", `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`);
-      win.classList.add("is-flip");
-      win.getBoundingClientRect();
-      requestAnimationFrame(() => win.classList.remove("is-flip"));
-    };
-
-    const open = (win, href, origin) => {
+    const open = (win) => {
       if (current) close();
-      const { frame, tab, close: closeBtn, traps } = partsOf(win);
+      const { frame, close: closeBtn, traps } = partsOf(win);
       if (!frame || !closeBtn) return;
-      const from = (origin || win).getBoundingClientRect();
-      if (href && tab) tab.href = href;
+      if (!frame.getAttribute("src") && frame.dataset.src) frame.src = frame.dataset.src;
       returnFocus = document.activeElement;
       win.classList.add("is-open");
       win.setAttribute("role", "dialog");
@@ -52,17 +46,14 @@
       frame.tabIndex = 0;
       traps.forEach((trap) => { trap.tabIndex = 0; });
       current = win;
-      flipFrom(win, from);
       closeBtn.focus({ preventScroll: true });
-      /* 앱을 새로 불러와야 앱이 직접 # 위치로 이동한다 */
-      if (href) window.setTimeout(() => { frame.src = freshUrl(href); }, NAV_DELAY_MS);
     };
 
     function close() {
       if (!current) return;
       const win = current;
       const { frame, traps } = partsOf(win);
-      win.classList.remove("is-open", "is-flip");
+      win.classList.remove("is-open");
       win.removeAttribute("role");
       win.removeAttribute("aria-modal");
       root.classList.remove("is-locked");
@@ -79,8 +70,7 @@
         const win = document.getElementById(opener.dataset.open);
         if (!win) return;
         event.preventDefault();
-        const fromInside = win.contains(opener);
-        open(win, opener.dataset.href, fromInside ? null : opener);
+        open(win);
         return;
       }
       if (event.target.closest("[data-close]")) close();
@@ -100,7 +90,29 @@
     });
   }
 
-  /* 지금 보고 있는 구역을 위쪽 막대에 표시한다 */
+  /* 줄이 화면에 들어올 때 한 번만 떠오른다. 함께 들어온 줄은 위에서부터 차례로. */
+  const REVEAL_STAGGER_MS = 90;
+  const REVEAL_STAGGER_MAX = 6;
+
+  function initReveal() {
+    const items = document.querySelectorAll("[data-reveal]");
+    if (!items.length || reduceMotion.matches || !("IntersectionObserver" in window)) return;
+    root.classList.add("js-reveal");
+    const io = new IntersectionObserver((entries) => {
+      let order = 0;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const delay = Math.min(order, REVEAL_STAGGER_MAX) * REVEAL_STAGGER_MS;
+        entry.target.style.setProperty("--stagger", `${delay}ms`);
+        order += 1;
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach((item) => io.observe(item));
+  }
+
+  /* 지금 보고 있는 섹션을 위쪽 막대에 표시한다 */
   function initNav() {
     const links = Array.from(document.querySelectorAll(".bar nav a"));
     if (!links.length || !("IntersectionObserver" in window)) return;
@@ -121,18 +133,10 @@
       const section = document.getElementById(id);
       if (section) io.observe(section);
     });
-
-    /* 마지막 구역은 화면 가운데까지 올라오지 못하므로, 맨 아래에 닿으면 직접 표시한다 */
-    const last = links[links.length - 1];
-    const BOTTOM_SLACK_PX = 4;
-    window.addEventListener("scroll", () => {
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - BOTTOM_SLACK_PX;
-      if (!atBottom) return;
-      links.forEach((a) => a.removeAttribute("aria-current"));
-      last.setAttribute("aria-current", "true");
-    }, { passive: true });
   }
 
+  initCells();
   initWindows();
+  initReveal();
   initNav();
 })();

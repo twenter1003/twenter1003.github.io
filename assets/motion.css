@@ -1,0 +1,71 @@
+/* 모션 전용 스타일. 움직임은 transform, opacity, clip-path, stroke-dashoffset만 쓴다.
+   움직임을 줄이는 설정에서는 style.css의 전역 규칙이 애니메이션을 끄고, JS가 붙이는 클래스도 생기지 않는다. */
+
+/* ------------------------------------------------------------ 떠오르기 */
+.js-reveal [data-reveal] {
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .7s var(--ease) var(--stagger, 0ms), transform .7s var(--ease) var(--stagger, 0ms);
+}
+.js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* 해 온 일 줄: 위 줄, 실, 아래 줄, 표시 순서로 */
+.js-reveal .ilr[data-reveal] .ilr-tgt { transition: color .5s var(--ease) calc(var(--stagger, 0ms) + .42s); }
+.js-reveal .ilr[data-reveal]:not(.is-in) .ilr-tgt { color: transparent; }
+.js-reveal .ilr[data-reveal] .ilr-tgt::before { transform-origin: top; transition: transform .32s var(--ease) calc(var(--stagger, 0ms) + .18s); }
+.js-reveal .ilr[data-reveal]:not(.is-in) .ilr-tgt::before { transform: scaleY(0); }
+.js-reveal .ilr[data-reveal] .ilr-tgt::after { transform-origin: left; transition: transform .26s var(--ease) calc(var(--stagger, 0ms) + .42s); }
+.js-reveal .ilr[data-reveal]:not(.is-in) .ilr-tgt::after { transform: scaleX(0); }
+.js-reveal .ilr[data-reveal] .mark {
+  transition: opacity .2s ease calc(var(--stagger, 0ms) + .7s), transform .45s var(--ease-stamp) calc(var(--stagger, 0ms) + .7s);
+}
+.js-reveal .ilr[data-reveal]:not(.is-in) .mark { opacity: 0; transform: scale(2.2); }
+
+/* 섹션 머리: 가는 선이 왼쪽에서 그어진다 */
+.js-reveal .plate-h[data-reveal]::after { transition: transform 1.1s var(--ease) calc(var(--stagger, 0ms) + .15s); }
+.js-reveal .plate-h[data-reveal]:not(.is-in)::after { transform: scaleX(0); }
+
+/* 점검 칸: 한 칸씩 찍힌다 */
+.js-reveal .cells[data-reveal] .cells-grid i {
+  transition: opacity .2s ease, transform .35s var(--ease-stamp);
+  transition-delay: calc(var(--i, 0) * 12ms + .25s);
+}
+.js-reveal .cells[data-reveal]:not(.is-in) .cells-grid i { opacity: 0; transform: scale(.2); }
+
+/* ------------------------------------------------------------ 읽은 만큼 그어지는 선 (스크롤 연동을 지원하는 브라우저만) */
+@supports (animation-timeline: scroll()) {
+  .bar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: var(--brand); transform-origin: left; transform: scaleX(0);
+    animation: read-progress linear both; animation-timeline: scroll(root);
+  }
+  @keyframes read-progress { to { transform: scaleX(1); } }
+}
+
+/* ------------------------------------------------------------ 글자 띠 */
+.tape {
+  margin-block: clamp(3rem, 6vw, 4.5rem) var(--space-sec);
+  padding-block: .9rem;
+  border-block: 1px solid var(--line);
+  overflow: hidden;
+}
+.tape-track { display: flex; width: max-content; animation: tape 64s linear infinite; }
+.tape:hover .tape-track { animation-play-state: paused; }
+.tape-set { display: flex; align-items: center; flex: none; }
+.tape-set > span {
+  padding-inline: clamp(1.1rem, 2.4vw, 2rem);
+  font: 600 clamp(1.2rem, 1rem + .9vw, 1.8rem)/1.3 var(--serif); letter-spacing: -.01em; white-space: nowrap;
+}
+.tape-set > span[lang="en"] { font-family: var(--mono); font-weight: 400; font-size: clamp(.95rem, .85rem + .5vw, 1.3rem); letter-spacing: .02em; color: var(--ink-2); }
+.tape-set i { width: .42rem; height: .42rem; flex: none; background: var(--brand); }
+@keyframes tape { to { transform: translateX(-50%); } }
+
+/* ------------------------------------------------------------ 첫 화면 확인 칸: 아홉 칸에 차례로 표시가 찍히고, 마지막 칸이 채워진다 */
+@keyframes appear { from { opacity: 0; } }
+@keyframes stamp { from { opacity: 0; transform: scale(.4) rotate(-12deg); } }
+.check-box { animation: appear .4s ease-out .9s both; }
+.check-mark { animation: stamp .45s var(--ease-stamp) both; animation-delay: calc(1.15s + var(--k, 0) * 120ms); }
+.check:nth-child(2) { --k: 1; } .check:nth-child(3) { --k: 2; } .check:nth-child(4) { --k: 3; }
+.check:nth-child(5) { --k: 4; } .check:nth-child(6) { --k: 5; } .check:nth-child(7) { --k: 6; }
+.check:nth-child(8) { --k: 7; } .check:nth-child(9) { --k: 8; }
+.check-done .check-box { animation: stamp .6s var(--ease-stamp) 2.35s both; }
+.check-done .check-mark { animation-delay: 2.5s; }
