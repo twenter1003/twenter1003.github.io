@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://twenter1003.github.io; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#eef2f1">
+<title>김태우 포트폴리오</title>
+<meta name="description" content="매일 같은 항목을 확인하고 기록해 온 김태우의 경력과, 직접 만들어 쓰는 학습 도구 세 가지를 모았습니다. 세 도구 모두 바로 열어 써 볼 수 있습니다.">
+<meta property="og:title" content="김태우 포트폴리오">
+<meta property="og:description" content="물방울이 돌을 뚫듯, 작은 확인을 빠짐없이 반복합니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <symbol id="drop" viewBox="0 0 16 22"><path d="M8 0C8 0 0 9.6 0 14a8 8 0 0 0 16 0C16 9.6 8 0 8 0Z"/></symbol>
+</svg>
+
+<header class="bar">
+  <a class="bar-name" href="#top">김태우</a>
+  <nav aria-label="이 페이지">
+    <a href="#career">경력</a>
+    <a href="#made">만든 것</a>
+    <a href="#learned">배운 것</a>
+  </nav>
+  <a class="bar-link" href="https://github.com/twenter1003">GitHub</a>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ 첫 화면 -->
+<section class="hero" id="top" aria-labelledby="hero-name">
+  <div class="hero-text">
+    <h1 id="hero-name" class="name">김태우</h1>
+    <p class="lead">작은 확인을 빠짐없이 반복해 <br>결과를 만듭니다.</p>
+    <p class="intro">IT 회사에서 AI 학습 데이터를 만들고 검수했고, 동물병원과 아쿠아리움에서는 말로 상태를 알려 주지 않는 생명을 돌봤습니다. 현장은 달랐지만 일의 중심은 같았습니다. 매일 같은 항목을 확인하고, 어제와 달라진 점을 기록하는 일입니다.</p>
+    <p class="hero-go">
+      <a class="go" href="#career">경력 보기</a>
+      <a class="go go-quiet" href="#made">만든 것 써 보기</a>
+    </p>
+  </div>
+
+  <figure class="motto" aria-labelledby="motto-cap">
+    <div class="motto-col">
+      <p class="hanja" lang="zh-Hant" aria-hidden="true"><span>水</span><span>滴</span><span>穿</span><span>石</span></p>
+      <span class="fall" aria-hidden="true"><svg class="fall-drop"><use href="#drop"/></svg></span>
+      <span class="ripple" aria-hidden="true"></span>
+    </div>
+    <figcaption id="motto-cap"><b>수적천석</b>물방울이 돌을 뚫는다</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ 경력 -->
+<section class="part" id="career" aria-labelledby="career-h">
+  <div class="part-head">
+    <h2 id="career-h">경력</h2>
+    <p class="key"><svg class="mark"><use href="#drop"/></svg>물방울 표시는 매일, 또는 빠짐없이 확인하고 기록한 일입니다.</p>
+  </div>
+
+  <ol class="log">
+    <li class="entry">
+      <p class="when"><time datetime="2026-09">2026.09</time> ~ 재직 중</p>
+      <div class="what">
+        <h3><span class="org">포티투닷</span><span class="role">데이터 라벨링 아르바이트</span></h3>
+        <ul>
+          <li>자율주행 학습 데이터 가공 (바운딩 박스, 세그멘테이션, 3D 큐보이드)</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="entry">
+      <p class="when"><time datetime="2026-01">2026.01</time> ~ <time datetime="2026-08">2026.08</time></p>
+      <div class="what">
+        <h3><span class="org">경포아쿠아리움</span><span class="role">생물&amp;시설관리팀</span></h3>
+        <ul>
+          <li>물범, 수달 등 해양생물과 생명유지장치(LSS) 관리</li>
+          <li>엑셀에서 하나씩 찾아보던 생물 반입 기록과 폐사 일지에 VBA로 데이터 저장과 검색 기능 추가</li>
+        </ul>
+        <p class="check"><svg class="mark"><use href="#drop"/></svg>매일 같은 항목으로 수질을 점검하고 기록</p>
+      </div>
+    </li>
+
+    <li class="entry">
+      <p class="when"><time datetime="2025-06">2025.06</time> ~ <time datetime="2026-01">2026.01</time></p>
+      <div class="what">
+        <h3><span class="org">안양본동물의료센터</span><span class="role">내과 수의테크니션</span></h3>
+        <ul>
+          <li>진료 보조와 입원 환자 간호</li>
+          <li>수의사의 설명과 주의사항을 보호자에게 전달</li>
+        </ul>
+        <p class="check"><svg class="mark"><use href="#drop"/></svg>입원 환자의 상태를 매일 점검하고 기록</p>
+      </div>
+    </li>
+
+    <li class="entry">
+      <p class="when"><time datetime="2023-12">2023.12</time> ~ <time datetime="2025-06">2025.06</time></p>
+      <div class="what">
+        <h3><span class="org">파일러 ML팀</span><span class="role">데이터 라벨러, 프롬프트 엔지니어 (정규직)</span></h3>
+        <ul>
+          <li>2024년 연간 학습 데이터 구축 목표 대비 120% 달성</li>
+          <li>데이터 분석으로 학습을 방해하는 가비지 데이터를 찾아 걸러냄</li>
+          <li>작업자마다 갈리던 모호한 판정 기준을 구체적인 문장으로 다듬고, 헷갈리는 사례를 가이드 예시로 보강</li>
+          <li>검수 기준과 일정을 팀원들과 조율</li>
+          <li>데이터 검수용 LLM 프롬프트 최적화 연구</li>
+        </ul>
+        <p class="check"><svg class="mark"><use href="#drop"/></svg>휴먼 라벨과 LLM 추론 결과의 정합성 교차 검증 로직 개발에 참여하고, 어긋난 데이터를 라벨 오류와 기준 모호로 나눠 확인</p>
+        <p class="check"><svg class="mark"><use href="#drop"/></svg>검수 결과를 스프레드시트로 정리하고 통계를 내어 분석</p>
+      </div>
+    </li>
+
+    <li class="entry">
+      <p class="when"><time datetime="2023-04">2023.04</time> ~ <time datetime="2023-07">2023.07</time></p>
+      <div class="what">
+        <h3><span class="org">엔씨소프트</span><span class="role">데이터 라벨링 아르바이트</span></h3>
+        <ul>
+          <li>게임 캐릭터 자동 생성 AI의 학습 데이터 라벨링</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="entry">
+      <p class="when"><time datetime="2022-09">2022.09</time> ~ <time datetime="2022-12">2022.12</time></p>
+      <div class="what">
+        <h3><span class="org">파밀리데이터</span><span class="role">인턴</span></h3>
+        <ul>
+          <li>Spring Boot, PostgreSQL, MyBatis로 사내 포탈 메뉴 권한 관리 모듈 개발</li>
+          <li>페어 프로그래밍과 코드 리뷰로 협업</li>
+          <li>선박 근무자 모니터링 Wear OS 앱을 공식 SDK 문서 분석부터 구현까지 혼자 맡아 수행</li>
+        </ul>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ============================================================ 만든 것 -->
+<section class="part" id="made" aria-labelledby="made-h">
+  <div class="part-head">
+    <h2 id="made-h">만든 것</h2>
+    <p class="key">취업을 준비하고 공부하면서 필요해서 직접 만들었습니다. 셋 다 지금 바로 열어 써 볼 수 있습니다.</p>
+  </div>
+
+  <div class="works">
+    <!-- AlgoMotion -->
+    <article class="work" aria-labelledby="algo-h">
+      <div class="work-text">
+        <h3 id="algo-h">AlgoMotion</h3>
+        <p class="work-sub">코딩테스트 풀이를 움직이는 그림으로 보여 주는 학습 앱<span class="work-when">2026.10</span></p>
+        <p>프로그래머스 88문제(SQL 고득점 Kit 12문제 포함)를 정석, 대안, 함정 세 가지 풀이로 나란히 돌려 보며, 어디서 답이 갈리는지 그림으로 확인합니다.</p>
+        <ul>
+          <li>써 본 친구에게 &ldquo;실행 중인 코드 줄과 그림이 맞지 않는다&rdquo;는 말을 듣고 원인을 찾아 고쳤습니다.</li>
+          <li>&ldquo;더 잘게 끊어 보고 싶다&rdquo;는 요청에 한 틱씩 이동과 배속 조절을 넣었습니다.</li>
+        </ul>
+        <p class="check"><svg class="mark"><use href="#drop"/></svg>고친 뒤 88문제 전체에서 코드와 그림이 맞는지 자동으로 점검하는 테스트를 더해, 같은 문제가 다시 생기지 않게 했습니다.</p>
+        <ul class="tries">
+          <li><button type="button" class="try" data-open="win-algo" data-href="https://twenter1003.github.io/algomotion/#/p/bridge-truck"><b>「다리를 지나는 트럭」 열기</b><span>&lsquo;나란히 비교&rsquo;로 세 풀이가 갈리는 지점 보기</span></button></li>
+        </ul>
+      </div>
+
+      <div class="win" id="win-algo" aria-label="AlgoMotion 창">
+        <span class="trap" data-trap="start" tabindex="-1"></span>
+        <div class="win-bar">
+          <span class="win-addr">twenter1003.github.io/algomotion</span>
+          <a class="win-tab" href="https://twenter1003.github.io/algomotion/#/" target="_blank" rel="noopener">새 탭에서 열기</a>
+          <button type="button" class="win-close" data-close>닫기</button>
+        </div>
+        <div class="win-body">
+          <iframe src="https://twenter1003.github.io/algomotion/#/" title="AlgoMotion 실제 사이트" loading="lazy" tabindex="-1"></iframe>
+          <button type="button" class="win-cover" data-open="win-algo"><span class="cover-btn">크게 열어 직접 써 보기</span></button>
+        </div>
+        <span class="trap" data-trap="end" tabindex="-1"></span>
+      </div>
+    </article>
+
+    <!-- Data Engineering A to Z -->
+    <article class="work" aria-labelledby="de-h">
+      <div class="work-text">
+        <h3 id="de-h">Data Engineering A to Z</h3>
+        <p class="work-sub">비전공자를 위한 데이터 엔지니어링 입문 과정<span class="work-when">2026.10</span></p>
+        <p>가상 쇼핑몰이 커지며 생기는 문제를 12개 장으로 풀었습니다. 장마다 데이터 사고가 먼저 터지고, 그 문제를 풀 개념을 뒤이어 배웁니다. 신입 데이터 엔지니어 &lsquo;주니&rsquo;가 자라면서 그림도 손그림에서 설계도로 바뀝니다.</p>
+        <p class="check"><svg class="mark"><use href="#drop"/></svg>다 만든 뒤 전체를 다시 읽으며 부정확한 문장 57건을 심각도별로 기록하고, 53건을 고쳤습니다.</p>
+        <ul class="tries">
+          <li><button type="button" class="try" data-open="win-de" data-href="https://twenter1003.github.io/DE_web/#ch3"><b>3장 「새벽 3시의 장애」 열기</b><span>개념보다 사고를 먼저 겪는 구성</span></button></li>
+        </ul>
+      </div>
+
+      <div class="win" id="win-de" aria-label="Data Engineering A to Z 창">
+        <span class="trap" data-trap="start" tabindex="-1"></span>
+        <div class="win-bar">
+          <span class="win-addr">twenter1003.github.io/DE_web</span>
+          <a class="win-tab" href="https://twenter1003.github.io/DE_web/" target="_blank" rel="noopener">새 탭에서 열기</a>
+          <button type="button" class="win-close" data-close>닫기</button>
+        </div>
+        <div class="win-body">
+          <iframe src="https://twenter1003.github.io/DE_web/" title="Data Engineering A to Z 실제 사이트" loading="lazy" tabindex="-1"></iframe>
+          <button type="button" class="win-cover" data-open="win-de"><span class="cover-btn">크게 열어 직접 써 보기</span></button>
+        </div>
+        <span class="trap" data-trap="end" tabindex="-1"></span>
+      </div>
+    </article>
+
+    <!-- 매일 일본어 -->
+    <article class="work" aria-labelledby="jp-h">
+      <div class="work-text">
+        <h3 id="jp-h">매일 일본어</h3>
+        <p class="work-sub">하루 한 장씩 쌓아 가는 일본어 학습 페이지</p>
+        <p>일본어를 공부하려고 만들어 매일 쓰고 있습니다. 하루의 순서를 매일 같게 두어, 무엇부터 할지 고민하지 않고 바로 시작합니다.</p>
+        <p class="check"><svg class="mark"><use href="#drop"/></svg>하루는 언제나 어제 배운 것을 묻는 복습 퀴즈로 시작합니다.</p>
+        <p class="tries-note"><a class="try-link" href="https://claude.ai/artifact/KBjW4cDh6g3fjLsoi5tfYF" target="_blank" rel="noopener">매일 일본어 열기</a><span>claude.ai에서 새 탭으로 열립니다.</span></p>
+      </div>
+
+      <div class="win win-shots" aria-label="매일 일본어 미리 보기">
+        <div class="win-bar">
+          <span class="win-addr">claude.ai/artifact/KBjW4cDh6g3fjLsoi5tfYF</span>
+          <a class="win-tab" href="https://claude.ai/artifact/KBjW4cDh6g3fjLsoi5tfYF" target="_blank" rel="noopener">새 탭에서 열기</a>
+        </div>
+        <div class="win-body shots">
+          <img src="assets/img/jp-lesson.png" width="760" height="1300" alt="매일 일본어 하루 화면. 날짜 도장 아래 어제 복습 퀴즈로 하루가 시작된다." loading="lazy">
+          <img src="assets/img/jp-build.png" width="760" height="1300" alt="문장 조립 화면. 카드 조각을 순서대로 눌러 문장을 만든다." loading="lazy">
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ 배운 것 -->
+<section class="part" id="learned" aria-labelledby="learned-h">
+  <div class="part-head">
+    <h2 id="learned-h">배운 것</h2>
+  </div>
+
+  <div class="learned">
+    <ol class="log">
+      <li class="entry">
+        <p class="when"><time datetime="2022-06">2022.06</time> ~ <time datetime="2022-08">2022.08</time></p>
+        <div class="what">
+          <h3><span class="org">SK텔레콤 FLY AI</span><span class="role">수료</span></h3>
+          <ul>
+            <li>머신러닝, 클라우드(Azure, Kubernetes), MLOps 학습</li>
+            <li>팀 프로젝트에서 Android와 백엔드 API 개발, 앱 데이터를 AI 모델과 챗봇 API로 주고받는 연동 로직 구현</li>
+          </ul>
+        </div>
+      </li>
+      <li class="entry">
+        <p class="when"><time datetime="2017-03">2017.03</time> ~ <time datetime="2023-02">2023.02</time></p>
+        <div class="what">
+          <h3><span class="org">원광대학교 디지털콘텐츠공학과</span><span class="role">졸업</span></h3>
+          <ul>
+            <li>졸업논문: 데이터 증강을 통한 기계학습 능력 개발 연구</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+
+    <div class="certs">
+      <h3>자격, 수상</h3>
+      <dl>
+        <div><dt>데이터분석 준전문가(ADsP)</dt><dd>2024.03</dd></div>
+        <div><dt>어드밴스 스쿠버다이빙</dt><dd>2025.10</dd></div>
+        <div><dt>1종 보통 운전면허</dt><dd>2023.11</dd></div>
+        <div><dt>AI Summer School 장려상</dt><dd>2021</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer class="end">
+  <p class="end-line">오늘도 같은 항목을 확인하고, 기록합니다.</p>
+  <p class="end-links"><a href="https://github.com/twenter1003">GitHub</a></p>
+  <p class="end-sign">김태우, 2026</p>
+</footer>
+
+</main>
+
+<div class="scrim" data-close aria-hidden="true"></div>
+<script src="assets/main.js" defer></script>
+</body>
+</html>
